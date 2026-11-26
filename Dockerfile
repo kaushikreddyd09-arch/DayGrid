@@ -34,10 +34,11 @@ ENV NODE_ENV=production
 WORKDIR /app
 # package.json provides "type":"module" so the ESM dist/index.js resolves.
 COPY --from=build /app/package.json ./package.json
-COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/drizzle ./drizzle
+COPY --from=build /app/drizzle.config.ts ./drizzle.config.ts
 USER node
 EXPOSE 3000
-# App listens on process.env.PORT (Cloud Run injects it); serve.ts reads
-# ./dist/public relative to cwd (/app), so WORKDIR must be the app root.
-CMD ["node", "dist/index.js"]
+CMD ["sh", "-c", "./node_modules/.bin/drizzle-kit push && node dist/index.js"]
+
