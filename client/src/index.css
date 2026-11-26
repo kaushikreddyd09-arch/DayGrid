@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind v4 is CSS-first: no tailwind.config / postcss / autoprefixer.
+   Dark mode is class-based (add `dark` on <html>). */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── DAYGRID — quiet luxury ─────────────────────────────────────────────────
+   Warm Ivory ground, Deep Charcoal text, Champagne Gold used sparingly.
+   Every value below is the exact palette from the brand spec. */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f7f6f2; /* Warm Ivory */
+  --foreground: #20211f; /* Deep Charcoal */
+  --card: #ffffff; /* Pure White */
+  --card-foreground: #20211f;
+  --popover: #ffffff;
+  --popover-foreground: #20211f;
+
+  --primary: #20211f; /* Deep Charcoal — buttons are ink, not gold */
+  --primary-foreground: #f7f6f2;
+
+  --secondary: #e9e7e1; /* Warm Grey */
+  --secondary-foreground: #20211f;
+
+  --muted: #e9e7e1;
+  --muted-foreground: #89847b; /* Muted Taupe */
+
+  --accent: #b49a70; /* Champagne Gold */
+  --accent-foreground: #ffffff;
+
+  --destructive: #a8443a;
+  --destructive-foreground: #ffffff;
+
+  --border: #e8e4dc; /* Soft Warm Grey */
+  --input: #e8e4dc;
+  --ring: #b49a70;
+
+  --gold: #b49a70;
+  --gold-soft: #d9c9ae;
+  --gold-wash: #f2ece1;
+  --ivory: #f7f6f2;
+  --charcoal: #20211f;
+  --taupe: #89847b;
+  --warmgrey: #e9e7e1;
+  --hairline: #e8e4dc;
+
+  --shadow-soft: 0 1px 2px rgba(32, 33, 31, 0.04), 0 8px 24px -12px rgba(32, 33, 31, 0.1);
+  --shadow-lift: 0 2px 4px rgba(32, 33, 31, 0.05), 0 18px 40px -20px rgba(32, 33, 31, 0.18);
+}
+
+.dark {
+  --background: #141513;
+  --foreground: #f2f0ea;
+  --card: #1c1d1a;
+  --card-foreground: #f2f0ea;
+  --popover: #1c1d1a;
+  --popover-foreground: #f2f0ea;
+
+  --primary: #f2f0ea;
+  --primary-foreground: #141513;
+
+  --secondary: #262722;
+  --secondary-foreground: #f2f0ea;
+
+  --muted: #262722;
+  --muted-foreground: #9c968b;
+
+  --accent: #c9ae82;
+  --accent-foreground: #141513;
+
+  --destructive: #c96a5e;
+  --destructive-foreground: #141513;
+
+  --border: #2e2f29;
+  --input: #2e2f29;
+  --ring: #c9ae82;
+
+  --gold: #c9ae82;
+  --gold-soft: #6b5c42;
+  --gold-wash: #24231d;
+  --ivory: #141513;
+  --charcoal: #f2f0ea;
+  --taupe: #9c968b;
+  --warmgrey: #262722;
+  --hairline: #2e2f29;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-wash: var(--gold-wash);
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --color-taupe: var(--taupe);
+  --color-warmgrey: var(--warmgrey);
+  --color-hairline: var(--hairline);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--gold-soft);
+    color: var(--charcoal);
+  }
+  /* A restrained, brand-coloured scrollbar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hairline) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--hairline);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* The wordmark: DAYGRID in tracked uppercase with a champagne spark above. */
+  .dg-wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .dg-editorial {
+    font-family: var(--font-editorial);
+    letter-spacing: -0.01em;
+  }
+
+  .dg-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    font-weight: 500;
+  }
+
+  .dg-card {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .dg-hairline {
+    border-color: var(--hairline);
+  }
+
+  /* Gold rule used as a section divider. */
+  .dg-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 40%, transparent 100%);
+  }
+
+  .dg-focus:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Skeleton shimmer for loading states. */
+  .dg-skeleton {
+    background: linear-gradient(90deg, var(--warmgrey) 25%, var(--hairline) 37%, var(--warmgrey) 63%);
+    background-size: 400% 100%;
+    animation: dg-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+  }
+
+  @keyframes dg-shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+  }
+
+  .dg-fade-in {
+    animation: dg-fade 0.4s ease-out both;
+  }
+
+  @keyframes dg-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .dg-scale-in {
+    animation: dg-scale 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes dg-scale {
+    from { opacity: 0; transform: scale(0.97) translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* The subtle paper grain that keeps large ivory areas from looking flat. */
+  .dg-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: radial-gradient(circle at 1px 1px, rgba(32, 33, 31, 0.055) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dg-fade-in, .dg-scale-in, .dg-skeleton {
+      animation: none !important;
+    }
+  }
+}
